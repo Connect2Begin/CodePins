@@ -1,0 +1,151 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<CommandTable
+  xmlns="http://schemas.microsoft.com/VisualStudio/2005-10-18/CommandTable"
+  xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+  <Extern href="stdidcmd.h"/>
+  <Extern href="vsshlids.h"/>
+
+  <Commands package="guidCodePinsPackage">
+
+    <Groups>
+      <Group guid="guidCodePinsCmdSet"
+             id="CodePinsGroup"
+             priority="0x0600">
+        <Parent guid="guidSHLMainMenu"
+                id="IDM_VS_MENU_TOOLS"/>
+      </Group>
+    </Groups>
+
+    <Buttons>
+
+      <Button guid="guidCodePinsCmdSet"
+              id="ShowToolWindow"
+              priority="0x0100"
+              type="Button">
+        <Parent guid="guidCodePinsCmdSet" id="CodePinsGroup"/>
+        <Strings>
+          <ButtonText>CodePins: Показать окно</ButtonText>
+        </Strings>
+      </Button>
+
+      <Button guid="guidCodePinsCmdSet"
+              id="TogglePin"
+              priority="0x0101"
+              type="Button">
+        <Parent guid="guidCodePinsCmdSet" id="CodePinsGroup"/>
+        <Strings>
+          <ButtonText>CodePins: Добавить/Удалить</ButtonText>
+        </Strings>
+      </Button>
+
+      <Button guid="guidCodePinsCmdSet"
+              id="GroupUp"
+              priority="0x0102"
+              type="Button">
+        <Parent guid="guidCodePinsCmdSet" id="CodePinsGroup"/>
+        <Strings>
+          <ButtonText>CodePins: Группа выше</ButtonText>
+        </Strings>
+      </Button>
+
+      <Button guid="guidCodePinsCmdSet"
+              id="GroupDown"
+              priority="0x0103"
+              type="Button">
+        <Parent guid="guidCodePinsCmdSet" id="CodePinsGroup"/>
+        <Strings>
+          <ButtonText>CodePins: Группа ниже</ButtonText>
+        </Strings>
+      </Button>
+
+      <Button guid="guidCodePinsCmdSet"
+              id="ItemUp"
+              priority="0x0104"
+              type="Button">
+        <Parent guid="guidCodePinsCmdSet" id="CodePinsGroup"/>
+        <Strings>
+          <ButtonText>CodePins: Элемент выше</ButtonText>
+        </Strings>
+      </Button>
+
+      <Button guid="guidCodePinsCmdSet"
+              id="ItemDown"
+              priority="0x0105"
+              type="Button">
+        <Parent guid="guidCodePinsCmdSet" id="CodePinsGroup"/>
+        <Strings>
+          <ButtonText>CodePins: Элемент ниже</ButtonText>
+        </Strings>
+      </Button>
+
+    </Buttons>
+  </Commands>
+
+  <KeyBindings>
+
+    <KeyBinding guid="guidCodePinsCmdSet"
+                id="TogglePin"
+                editor="guidVSStd97"
+                key1="VK_F6"
+                mod1="ALT"/>
+
+    <KeyBinding guid="guidCodePinsCmdSet"
+                id="GroupUp"
+                editor="guidVSStd97"
+                key1="VK_UP"
+                mod1="ALT"
+                mod2="CONTROL"/>
+
+    <KeyBinding guid="guidCodePinsCmdSet"
+                id="GroupDown"
+                editor="guidVSStd97"
+                key1="VK_DOWN"
+                mod1="ALT"
+                mod2="CONTROL"/>
+
+    <KeyBinding guid="guidCodePinsCmdSet"
+                id="ItemUp"
+                editor="guidVSStd97"
+                key1="VK_UP"
+                mod1="ALT"/>
+
+    <KeyBinding guid="guidCodePinsCmdSet"
+                id="ItemDown"
+                editor="guidVSStd97"
+                key1="VK_DOWN"
+                mod1="ALT"/>
+
+  </KeyBindings>
+
+  <Symbols>
+
+    <GuidSymbol name="guidCodePinsPackage"
+                value="{8B2A0F8E-4A20-4F18-95B4-4B98BD731A21}"/>
+
+    <GuidSymbol name="guidCodePinsCmdSet"
+                value="{D42FCE75-90B8-4C69-9AA1-19C67E67C2C0}">
+
+      <IDSymbol name="CodePinsGroup" value="0x1020"/>
+
+      <IDSymbol name="ShowToolWindow" value="0x0100"/>
+      <IDSymbol name="TogglePin" value="0x0101"/>
+      <IDSymbol name="GroupUp" value="0x0102"/>
+      <IDSymbol name="GroupDown" value="0x0103"/>
+      <IDSymbol name="ItemUp" value="0x0104"/>
+      <IDSymbol name="ItemDown" value="0x0105"/>
+      <IDSymbol name="ToGroupUp" value="0x0106"/>
+      <IDSymbol name="ToGroupDown" value="0x0107"/>
+      <IDSymbol name="ToItemUp" value="0x0108"/>
+      <IDSymbol name="ToItemDown" value="0x0109"/>
+
+    </GuidSymbol>
+
+    <GuidSymbol name="guidSHLMainMenu"
+                value="{D309F791-903F-11D0-9EFC-00A0C911004F}"/>
+
+  </Symbols>
+
+</CommandTable>
+

@@ -1,0 +1,91 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <ExtensionType>VSSDK</ExtensionType>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>CodePins</RootNamespace>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>CodePins</AssemblyName>
+    <GeneratePkgDefFile>true</GeneratePkgDefFile>
+    <TemplateOutputDirectory>obj\$(Configuration)\net472\</TemplateOutputDirectory>
+    <RegisterWithCodebase>true</RegisterWithCodebase>
+    <IncludeAssemblyInVSIXContainer>true</IncludeAssemblyInVSIXContainer>
+    <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+    <VSSDKBuildToolsVersion>17.*</VSSDKBuildToolsVersion>
+    <VSSDKBuildToolsAutoSetup>true</VSSDKBuildToolsAutoSetup>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="del\**" />
+    <EmbeddedResource Remove="del\**" />
+    <None Remove="del\**" />
+    <Page Remove="del\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Remove="del.7z" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+    <!--<PackageReference Include="Microsoft.VisualStudio.SDK" Version="17.*" />
+    <PackageReference Include="Microsoft.VSSDK.BuildTools" Version="17.*" PrivateAssets="all" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />-->
+    <PackageReference Include="Microsoft.VisualStudio.SDK">
+      <Version>15.0.36</Version>
+    </PackageReference>
+    <PackageReference Include="Microsoft.VSSDK.BuildTools">
+      <Version>17.0.2150-preview2</Version>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <VSCTCompile Include="Commands\CodePins.vsct">
+      <ResourceName>Menus.ctmenu</ResourceName>
+    </VSCTCompile>
+  </ItemGroup>
+<ItemGroup>
+  <EmbeddedResource Update="VSPackage.resx">
+    <MergeWithCTO>true</MergeWithCTO>
+    <ManifestResourceName>VSPackage</ManifestResourceName>
+  </EmbeddedResource>
+</ItemGroup>
+
+  <ItemGroup>
+    <ProjectCapability Include="CreateVsixContainer" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="Microsoft.CSharp">
+      <HintPath>..\..\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.7.2\Microsoft.CSharp.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+  <Import Project="$(VSToolsPath)\vssdk\Microsoft.VsSDK.targets" />
+<Target Name="SetCodePinsPkgDefAssembly" BeforeTargets="GeneratePkgDef">
+  <PropertyGroup>
+    <CreatePkgDefAssemblyToProcess Condition="'$(CreatePkgDefAssemblyToProcess)' == ''">$(TargetPath)</CreatePkgDefAssemblyToProcess>
+  </PropertyGroup>
+  <Message Importance="High" Text="PKGDEF CHECK: CreatePkgDefAssemblyToProcess=$(CreatePkgDefAssemblyToProcess)" />
+</Target>
+  <Target Name="SetCodePinsVsixOutput" BeforeTargets="CreateVsixContainer">
+    <PropertyGroup>
+      <TargetVsixContainerName>$(TargetName).vsix</TargetVsixContainerName>
+      <TargetVsixContainer>$(OutDir)$(TargetVsixContainerName)</TargetVsixContainer>
+    </PropertyGroup>
+      <Message Importance="High" Text="VSIX CHECK: TargetName=$(TargetName); OutDir=$(OutDir); TargetVsixContainerName=$(TargetVsixContainerName); TargetVsixContainer=$(TargetVsixContainer)" />
+  </Target>
+  <Target Name="SetClientEnabledPkgOutputDirectory" BeforeTargets="CreateClientEnabledPkgFiles">
+    <PropertyGroup>
+      <ClientEnabledPkgOutputDirectory>$(IntermediateOutputPath)</ClientEnabledPkgOutputDirectory>
+    </PropertyGroup>
+    <Message Importance="High" Text="CLIENT PKG CHECK: IntermediateOutputPath=$(IntermediateOutputPath); ClientEnabledPkgOutputDirectory=$(ClientEnabledPkgOutputDirectory)" />
+  </Target>
+  <Target Name="CreateCodePinsVsixAfterBuild" AfterTargets="Build" DependsOnTargets="GeneratePkgDef;CopyPkgDef;CreateVsixContainer" Condition="'$(DesignTimeBuild)' != 'true' and '$(CreateVsixContainer)' == 'true'">
+    <Message Importance="High" Text="CODEPINS VSIX: Creating package after Build." />
+  </Target>
+</Project>
+

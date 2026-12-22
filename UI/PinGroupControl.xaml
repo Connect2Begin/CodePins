@@ -1,0 +1,56 @@
+﻿<UserControl x:Class="CodePins.PinGroupControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:CodePins"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800"
+             MouseLeftButtonDown="PinGroupControl_OnMouseLeftButtonDown"
+             MouseEnter="PinGroupControl_OnMouseEnter" MouseLeave="PinGroupControl_OnMouseLeave">
+    <Grid Name="root">
+        <VisualStateManager.VisualStateGroups>
+            <VisualStateGroup x:Name="HoverStates">
+                <VisualState x:Name="HoverOn">
+                    <Storyboard>
+                        <DoubleAnimation To="1" Duration="0:0:0" Storyboard.TargetProperty="Opacity" Storyboard.TargetName="b"/>
+                    </Storyboard>
+                </VisualState>
+                <VisualState x:Name="HoverOff">
+                    <Storyboard>
+                        <DoubleAnimation To="0" Duration="0:0:1" Storyboard.TargetProperty="Opacity" Storyboard.TargetName="b"/>
+                    </Storyboard>
+                </VisualState>
+            </VisualStateGroup>
+            <VisualStateGroup x:Name="CurrentStates">
+                <VisualState x:Name="CurrentOn">
+                    <Storyboard>
+                        <DoubleAnimation To="1" Duration="0:0:1" Storyboard.TargetProperty="Opacity" Storyboard.TargetName="r"/>
+                    </Storyboard>
+                </VisualState>
+                <VisualState x:Name="CurrentOff">
+                    <Storyboard>
+                        <DoubleAnimation To="0" Duration="0:0:2" Storyboard.TargetProperty="Opacity" Storyboard.TargetName="r"/>
+                    </Storyboard>
+                </VisualState>
+            </VisualStateGroup>
+        </VisualStateManager.VisualStateGroups>
+        <DockPanel>
+            <Rectangle Name="r" DockPanel.Dock="Left" Fill="Orange" Width="10"
+                       Opacity="{Binding IsCurrent, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=local:PinGroupControl}, Converter={StaticResource BTOC}}"/>
+            <DockPanel>
+                <DockPanel DockPanel.Dock="Top">
+                    <Button Name="clr" DockPanel.Dock="Left" Width="{Binding ActualHeight, RelativeSource={RelativeSource Self}}" Click="Clr_OnClick"/>
+                    <Button Name="del" DockPanel.Dock="Right" Width="{Binding ActualHeight, RelativeSource={RelativeSource Self}}" Click="Del_OnClick"
+                            Content="✕" Foreground="Red"/>
+                    <TextBlock Name="tb" Text="{Binding Text, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=local:PinGroupControl}}"
+                               TextTrimming="CharacterEllipsis" VerticalAlignment="Center" FontWeight="Bold"/>
+                </DockPanel>
+                <ItemsControl Name="items">
+                </ItemsControl>
+            </DockPanel> 
+        </DockPanel> 
+        <Border Name="b" BorderThickness="1" BorderBrush="CornflowerBlue" 
+                Opacity="{Binding IsHover, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=local:PinGroupControl}, Converter={StaticResource BTOC}}"/>
+    </Grid>
+</UserControl>
